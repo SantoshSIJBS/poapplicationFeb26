@@ -1,0 +1,88 @@
+### <Service URL> + <Service Path> - Get all services in Catalog Service
+GET http://localhost:4004/odata/v4/catalog
+
+### Get the data of Business Partner from the database table
+GET http://localhost:4004/odata/v4/catalog/BusinessPartnerService
+
+### Get the data of Employee Service from the database table
+GET http://localhost:4004/odata/v4/catalog/EmployeeService
+
+###
+GET http://localhost:4004/odata/v4/catalog/$metadata
+
+### Insert the record into the database table
+POST http://localhost:4004/odata/v4/catalog/EmployeeService
+Content-Type: application/json
+
+{
+      "ID": "02BD2137-0890-1EEA-A6C2-CC44C19787FB",
+      "accountNumber": "111888999",
+      "bankId": "510000566",
+      "bankName": "My Bank of Mumbai",
+      "currency_code": "INR",
+      "email": "mr.ram@itelo.info",
+      "gender": "M",
+      "language": "E",
+      "loginName": "MRRAM",
+      "nameFirst": "Mr.",
+      "nameInitials": null,
+      "nameLast": "Ram",
+      "nameMiddle": null,
+      "phoneNumber": "+91 81258 08909",
+      "salary": "66699.00"
+}
+
+### Update the record which is in my database table
+PUT http://localhost:4004/odata/v4/catalog/EmployeeService/02BD2137-0890-1EEA-A6C2-CC44C19787FB
+Content-Type: application/json
+
+{
+    "currency_code": "INR",
+    "salary": "125000.00"
+}
+
+### Get top 5 employees
+GET http://localhost:4004/odata/v4/catalog/EmployeeService?$top=5
+
+### Get top 5 employees by skiping 5 employees
+GET http://localhost:4004/odata/v4/catalog/EmployeeService?$skip=5&$top=5
+
+### Get the count of employee which are in the table.
+GET http://localhost:4004/odata/v4/catalog/EmployeeService/$count
+
+
+### Get the data of a single record
+GET http://localhost:4004/odata/v4/catalog/EmployeeService/02BD2137-0890-1EEA-A6C2-CC44C19787FB
+
+### Get specific columns from the database table
+GET http://localhost:4004/odata/v4/catalog/EmployeeService?$top=5&$select=ID,nameFirst,nameMiddle,nameLast
+
+### Filter the data with Gender
+GET http://localhost:4004/odata/v4/catalog/EmployeeService?$filter=gender eq 'M'
+
+### Filter the data with First name contains letters 'Su'
+GET http://localhost:4004/odata/v4/catalog/EmployeeService?$filter=contains(nameFirst,'Su')
+
+### Delete the record from the database
+DELETE http://localhost:4004/odata/v4/catalog/EmployeeService/02BD2137-0890-1EEA-A6C2-CC44C19787FB
+
+###
+GET http://localhost:4004/odata/v4/catalog/getAllHighestPaidEmployees()
+
+###
+GET http://localhost:4004/odata/v4/catalog/PurchaseOrderS/74867AD200E41EDBA5D8B0C98DC2A052
+
+
+###
+POST http://localhost:4004/odata/v4/catalog/PurchaseOrderS/74867AD200E41EDBA5D8B0C98DC2A052/discountPrice
+Content-Type: application/json
+
+{}
+
+###
+GET http://localhost:4004/odata/v4/catalog/PurchaseOrderS('74867AD200E41EDBA5D8B0C98DC2A052')/largestOrder()
+
+### GET >>> Read Data
+### POST >>> Insert Data
+### PUT / PATCH >>> Update Data
+### DELETE >>> Delete Data
