@@ -35,7 +35,7 @@ module.exports = cds.service.impl (
         this.on('discountPrice', async(request,response) => {
             try{
                 const ID = request.params[0] ;
-
+                // Transaction object was instatiated
                 const transaction = cds.tx(request);
 
                 await transaction.update(PurchaseOrderS).with({

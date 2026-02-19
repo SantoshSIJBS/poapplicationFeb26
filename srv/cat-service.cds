@@ -44,9 +44,5 @@ service CatalogService {
         action discountPrice();
         function largestOrder() returns array of PurchaseOrderS ;
     }
-    // Custom handler to get all the highest paid employees information
-    // Declaration - Custom Handler
-    function getAllHighestPaidEmployees() returns array of EmployeeService ;
 
-// @require - authenicated-user
 }
